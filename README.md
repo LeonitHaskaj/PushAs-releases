@@ -2,6 +2,8 @@
 
 Use several GitHub accounts on one computer without switching.
 
+Website and downloads: [pushas.leonithaskaj1.workers.dev](https://pushas.leonithaskaj1.workers.dev)
+
 PushAs binds a folder to each GitHub account. Every repo inside that folder
 pushes with the account's SSH key and commits with its name and email. You
 don't switch anything: `cd ~/work/api && git push` is the work account,

@@ -119,10 +119,35 @@ at startup:
   (`xcode-select --install`).
 - **Linux:** `git` and `openssh-client` (the .deb and .rpm depend on them).
 
-The [GitHub CLI](https://cli.github.com) is optional. If it's installed, each
-account gets a **Switch gh to @user** button, so `gh pr create` opens PRs as
-the right account. PushAs reads gh's sign-ins from its local `hosts.yml` and
-runs `gh auth switch`. Neither step goes over the network.
+The [GitHub CLI](https://cli.github.com) is optional. If it's installed,
+`gh` follows the folder too: `gh pr create` in `~/work/api` opens the PR as
+the Work account, and in `~/code/blog` as the personal one. You don't switch
+anything. See [gh follows the folder](#gh-follows-the-folder).
+
+## gh follows the folder
+
+gh has one active account for every folder. To make it follow the folder,
+PushAs adds a small `gh` function to your shell startup files, inside its
+managed block:
+
+- **Windows:** the Windows PowerShell profile, the PowerShell 7 profile (if
+  `pwsh` is installed), and `~/.bashrc` for Git Bash.
+- **macOS:** `~/.zshrc`, and `~/.bashrc` if you have one.
+- **Linux:** `~/.bashrc`, and `~/.zshrc` if you have one.
+
+In a bound folder the function asks gh for that account's token
+(`gh auth token --user mira-acme`, read locally) and runs your command with
+`GH_TOKEN` set to it, for that one command only. gh's active account never
+changes, so two terminals in different folders don't affect each other.
+Outside bound folders, for `gh auth …`, or if you set `GH_TOKEN` yourself, gh
+runs as usual.
+
+Sign in to each account once with `gh auth login`. If an account isn't signed
+in, the function says so and gh uses its active account. The function works in
+terminals you open after writing. It doesn't cover `cmd.exe` or apps that run
+gh themselves, such as editor extensions. Use the **Switch gh to @user** button
+for those. Turn it off with **Settings › GitHub CLI**: the next write removes
+the function.
 
 ## First run
 
